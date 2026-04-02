@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<!-- Network -->
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<uses-permission android:name="android.permission.INTERNET" />
+
+	<!-- Location -->
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+	<!-- Foreground service -->
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
+	<!-- Boot + wake -->
+	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
+
+	<!-- Notifications -->
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+	<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+	<application
+        android:allowBackup="true"
+        android:icon="@mipmap/appicon"
+        android:roundIcon="@mipmap/appicon_round"
+        android:supportsRtl="true"
+		   android:label="PowerButton" 
+		>
+
+		<!-- Foreground service -->
+		<service
+            android:name="PowerButton.Platforms.Android.Services.EmergencyForegroundService"
+         android:foregroundServiceType="specialUse"
+            android:exported="false"
+            android:stopWithTask="false" />
+
+		<!-- Screen unlock receiver -->
+		<receiver
+            android:name="PowerButton.Platforms.Android.Services.ScreenUnlockReceiver"
+            android:exported="false" />
+
+		<!-- Emergency alert activity — no lock screen -->
+		<activity
+            android:name="PowerButton.Platforms.Android.EmergencyAlertActivity"
+            android:turnScreenOn="true"
+            android:exported="false" />
+
+	</application>
+</manifest>
